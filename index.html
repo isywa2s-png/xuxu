@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ana ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+.container{
+  width:90%;
+  max-width:700px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  padding:50px 35px;
+  border-radius:25px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.2);
+  text-align:center;
+  color:#fff;
+  position:relative;
+}
+
+h1{
+  font-family:'Playfair Display', serif;
+  font-size:42px;
+  margin-bottom:20px;
+  animation:fadeDown 1.2s ease;
+}
+
+.subtitle{
+  font-size:18px;
+  opacity:0.9;
+  margin-bottom:40px;
+  animation:fadeDown 1.8s ease;
+}
+
+.message{
+  display:none;
+  font-size:16px;
+  line-height:1.8;
+  margin-bottom:30px;
+  animation:fadeUp 1s ease forwards;
+}
+
+button{
+  background:#fff;
+  color:#ff6b81;
+  border:none;
+  padding:14px 30px;
+  border-radius:30px;
+  font-weight:500;
+  cursor:pointer;
+  font-size:15px;
+  transition:0.3s;
+  margin:8px;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background:#ffe6ea;
+}
+
+.heart-final{
+  margin-top:40px;
+  font-size:120px;
+  animation:pulse 2s infinite;
+  display:none;
+}
+
+.final-text{
+  display:none;
+  margin-top:15px;
+  font-size:18px;
+  font-weight:500;
+}
+
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+  100%{transform:scale(1);}
+}
+
+/* corações flutuando */
+.floating-heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 8s linear infinite;
+  color:white;
+  opacity:0.7;
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Oi, meu amor ❤️</h1>
+  <div class="subtitle">Eu fiz isso porque você é a pessoa mais importante da minha vida.</div>
+
+  <div id="msg1" class="message">
+    Sei que hoje eu te deixei bem triste e decepcionada...  
+    com coisas que não foram aquilo que você pensou.  
+    O desespero foi tão grande que cheguei até falar com a minha mãe…  
+    e sabe por quê? Porque eu não consigo imaginar minha vida sem você.
+  </div>
+
+  <div id="msg2" class="message">
+    Eu quero viver o resto da minha vida com você.  
+    Porque você é exatamente do jeito que eu sempre sonhei.  
+    Seu jeito, sua voz, seu sorriso, seu corpo, seu dentinho…  
+    até o seu pé é perfeito pra mim.
+  </div>
+
+  <div id="msg3" class="message">
+    Eu quero te dar carinho, amor, abraço e muito beijinho.  
+    Quero te lembrar todos os dias que o meu amor por você só aumenta.  
+    E que eu sempre vou estar do seu lado, nos momentos bons e ruins.
+  </div>
+
+  <div id="msg4" class="message">
+    Eu sei que você está sem paciência para conversar agora…  
+    mas eu quero ser seu namorado, seu esposo e seu melhor amigo.  
+    A pessoa que você pode contar em qualquer horário,  
+    em qualquer situação.  
+    Eu nunca vou virar as costas para você.
+  </div>
+
+  <div id="msg5" class="message">
+    Quando você quiser conversar, eu vou estar te esperando.  
+    Com calma, com amor e com o coração aberto.  
+    Eu te amo MUITO.
+  </div>
+
+  <button onclick="nextMessage()">Ler ❤️</button>
+
+  <div class="heart-final" id="bigHeart">❤️</div>
+  <div class="final-text" id="finalText">
+    Eu te amo mais do que palavras conseguem explicar.
+  </div>
+</div>
+
+<script>
+let current = 1;
+
+function nextMessage(){
+  if(current <=5){
+    document.getElementById("msg"+current).style.display="block";
+    current++;
+  }else{
+    document.getElementById("bigHeart").style.display="block";
+    document.getElementById("finalText").style.display="block";
+  }
+}
+
+// corações flutuando
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.classList.add("floating-heart");
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+},500);
+</script>
+
+</body>
+</html>
